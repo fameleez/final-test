@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fameleez | Elite Influencer Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <style>
+        :root { 
+            --bg: #070707; 
+            --accent: #7C3AED; 
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+        
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: white; font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+
+        /* --- UTILITIES --- */
+        .std-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; width: 100%; }
+
+        section:not(#home) { padding: 70px 0; }
+        @media (min-width: 768px) { section:not(#home) { padding: 100px 0; } }
+
+        .glass { 
+            background: var(--glass-bg); 
+            backdrop-filter: blur(20px); 
+            border: 1px solid var(--glass-border); 
+            border-radius: 24px; 
+            transition: border-color 0.3s ease;
+        }
+        .glass:hover { border-color: var(--accent); }
+
+        /* --- HERO SECTION --- */
+        .hero-section { height: 100vh; width: 100%; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+        @media (min-width: 1024px) {
+            .hero-section { flex-direction: row; }
+            .hero-left { flex: 1.1; }
+            .hero-right { flex: 0.9; }
+        }
+
+        .hero-left { display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #070707 30%, #1a0b2e 100%); z-index: 10; padding: 2rem; }
+        .hero-right { position: relative; width: 100%; height: 100%; overflow: hidden; }
+        .hero-right video { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; filter: contrast(1.1); }
+        .hero-right::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, #070707 0%, transparent 20%); z-index: 2; }
+        @media (min-width: 1024px) { .hero-right::before { background: linear-gradient(to right, #070707 0%, transparent 50%); } }
+
+        #fireRain { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0.35; }
+
+        /* --- INFINITE ANIMATIONS --- */
+        /* Crucial: Translate -50% moves exactly half the width (one full set of items) */
+        @keyframes endlessScroll { 
+            0% { transform: translateX(0); } 
+            100% { transform: translateX(-50%); } 
+        }
+        
+        /* Video Loop */
+        .video-track { 
+            display: flex; 
+            width: max-content; 
+            /* Slower speed (50s) to handle the longer double track smoothly */
+            animation: endlessScroll 50s linear infinite; 
+        }
+        
+        .video-card {
+            width: 240px; height: 380px; margin: 0 15px; border-radius: 20px;
+            overflow: hidden; flex-shrink: 0; position: relative;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.8);
+            border: 1px solid rgba(124, 58, 237, 0.15);
+        }
+
+        /* Marquee */
+        .marquee-wrapper { position: relative; overflow: hidden; width: 100%; }
+        .marquee-content { display: flex; width: max-content; animation: endlessScroll 45s linear infinite; }
+        .brand-item { font-size: 2rem; font-weight: 900; margin: 0 3rem; opacity: 0.2; transition: 0.4s ease; cursor: default; white-space: nowrap; }
+        @media (min-width: 768px) { .brand-item { font-size: 2.5rem; margin: 0 4rem; } }
+        .brand-item:hover { opacity: 1; color: var(--accent); transform: scale(1.1); }
+
+        .blur-edges::before, .blur-edges::after { content: ""; position: absolute; top: 0; width: 15%; height: 100%; z-index: 10; pointer-events: none; }
+        .blur-edges::before { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
+        .blur-edges::after { right: 0; background: linear-gradient(to left, var(--bg), transparent); }
+
+    </style>
+</head>
+<body>
+
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300 bg-black/40 backdrop-blur-xl border-b border-white/5">
+        <div class="std-container flex justify-between items-center py-5">
+            <div class="flex items-center gap-3">
+                <img src="media/logo.jpg" class="h-10 w-10 rounded-lg border border-violet-500/30 object-cover">
+                <span class="font-extrabold text-2xl tracking-tighter">FAMELEEZ</span>
+            </div>
+            <div class="hidden md:flex space-x-10 text-[11px] font-bold tracking-[0.2em] uppercase opacity-70">
+                <a href="#home" class="hover:text-violet-400 transition">Home</a>
+                <a href="#expertise" class="hover:text-violet-400 transition">Expertise</a>
+                <a href="#creators" class="hover:text-violet-400 transition">Creators</a>
+                <a href="#contact" class="hover:text-violet-400 transition">Contact</a>
+            </div>
+            <a href="#contact" class="hidden md:block bg-violet-600 px-7 py-3 rounded-full text-[11px] font-black uppercase tracking-widest hover:bg-violet-500 transition shadow-lg shadow-violet-500/20">Work With Us</a>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <canvas id="fireRain"></canvas>
+        <div class="hero-left">
+            <div class="reveal-left max-w-lg w-full text-center lg:text-right">
+                <h1 class="text-6xl lg:text-8xl font-black tracking-tighter leading-[0.9] mb-6">
+                    WHERE BRANDS <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-fuchsia-400 italic">MEET CREATORS.</span>
+                </h1>
+                <p class="text-gray-400 text-lg font-light mt-6 lg:ml-auto max-w-md leading-relaxed">
+                    Elite management for the world's most impactful creators and high-growth brands.
+                </p>
+                <a href="#contact" class="md:hidden inline-block mt-8 bg-violet-600 px-8 py-3 rounded-full text-xs font-black uppercase tracking-widest shadow-lg shadow-violet-500/30">Work With Us</a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <video autoplay muted loop playsinline><source src="media/video1.mp4" type="video/mp4"></video>
+        </div>
+    </section>
+
+    <section id="expertise">
+        <div class="std-container">
+            <h2 class="reveal-top text-3xl md:text-4xl font-black mb-12 italic opacity-90 tracking-tighter uppercase text-center md:text-left">Our Expertise</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-16">
+                <div class="reveal-card glass p-8 md:p-10">
+                    <h3 class="text-xl font-bold mb-4 text-white">Media Planning</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Tailor-made campaign roadmaps focused on your core metrics for elevated ROI.</p>
+                </div>
+                <div class="reveal-card glass p-8 md:p-10">
+                    <h3 class="text-xl font-bold mb-4 text-white">Management</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Hassle-free onboarding, content oversight, and seamless execution.</p>
+                </div>
+                <div class="reveal-card glass p-8 md:p-10">
+                    <h3 class="text-xl font-bold mb-4 text-white">Brand Alignment</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Connecting you with creators that genuinely reflect your brand's soul.</p>
+                </div>
+                <div class="reveal-card glass p-8 md:p-10">
+                    <h3 class="text-xl font-bold mb-4 text-white">Global Scaling</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Localized strategies that allow brands to break into new international territories.</p>
+                </div>
+                <div class="reveal-card glass p-8 md:p-10">
+                    <h3 class="text-xl font-bold mb-4 text-white">Growth Hacking</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Using proprietary viral loops to ensure your brand stays at the center of the conversation.</p>
+                </div>
+                <div class="reveal-card glass p-8 md:p-10">
+                    <h3 class="text-xl font-bold mb-4 text-white">Analytics</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Transparent reporting so you can track every click and conversion in real-time.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="blur-edges overflow-hidden w-full py-8">
+            <div class="video-track">
+                <div class="video-card"><video class="w-full h-full object-cover" autoplay muted loop playsinline><source src="media/video1.mp4"></video></div>
+                <div class="video-card"><video class="w-full h-full object-cover" autoplay muted loop playsinline><source src="media/video1.mp4"></video></div>
+                <div class="video-card"><video class="w-full h-full object-cover" autoplay muted loop playsinline><source src="media/video1.mp4"></video></div>
+                <div class="video-card"><video class="w-full h-full object-cover" autoplay muted loop playsinline><source src="media/video1.mp4"></video></div>
+                <div class="video-card"><video class="w-full h-full object-cover" autoplay muted loop playsinline><source src="media/video1.mp4"></video></div>
+                <div class="video-card"><video class="w-full h-full object-cover" autoplay muted loop playsinline><source src="media/video1.mp4"></video></div>
+                
+                <div class="video-card"><video class="w-full h-full object-cover" autoplay muted loop playsinline><source src="media/video1.mp4"></video></div>
+                <div class="video-card"><video class="w-full h-full object-cover" autoplay muted loop playsinline><source src="media/video1.mp4"></video></div>
+                <div class="video-card"><video class="w-full h-full object-cover" autoplay muted loop playsinline><source src="media/video1.mp4"></video></div>
+                <div class="video-card"><video class="w-full h-full object-cover" autoplay muted loop playsinline><source src="media/video1.mp4"></video></div>
+                <div class="video-card"><video class="w-full h-full object-cover" autoplay muted loop playsinline><source src="media/video1.mp4"></video></div>
+                <div class="video-card"><video class="w-full h-full object-cover" autoplay muted loop playsinline><source src="media/video1.mp4"></video></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white/5 border-y border-white/5">
+        <div class="std-container">
+            <p class="text-center text-[10px] font-bold uppercase tracking-[0.5em] opacity-40 mb-10">You are in good hands</p>
+        </div>
+        <div class="blur-edges marquee-wrapper">
+            <div class="marquee-content">
+                <span class="brand-item">SAMSUNG</span><span class="brand-item">HOSTINGER</span>
+                <span class="brand-item">OPPO</span><span class="brand-item">ODOO</span>
+                <span class="brand-item">MAGICAL</span><span class="brand-item">ONECARD</span>
+                <span class="brand-item">SAMSUNG</span><span class="brand-item">HOSTINGER</span>
+                <span class="brand-item">OPPO</span><span class="brand-item">ODOO</span>
+                <span class="brand-item">MAGICAL</span><span class="brand-item">ONECARD</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="creators">
+        <div class="std-container">
+            <h2 class="text-center text-4xl md:text-5xl font-black mb-16 italic tracking-tight uppercase">Exclusive Creators</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                <div class="reveal-card glass p-10 text-center border-b-4 border-violet-600 hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-24 h-24 bg-zinc-900 rounded-full mx-auto mb-6 border-4 border-violet-500/50 shadow-lg shadow-violet-500/20"></div>
+                    <h4 class="text-2xl font-bold tracking-tight mb-2">Trickblower</h4>
+                    <p class="text-xs text-violet-400 font-bold mb-6 tracking-widest uppercase">1.7M Followers</p>
+                    <p class="text-sm text-gray-500 italic leading-relaxed">"Fameleez provides the structure every creator needs to go from influencer to business mogul."</p>
+                </div>
+                <div class="reveal-card glass p-10 text-center border-b-4 border-violet-600 hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-24 h-24 bg-zinc-900 rounded-full mx-auto mb-6 border-4 border-violet-500/50 shadow-lg shadow-violet-500/20"></div>
+                    <h4 class="text-2xl font-bold tracking-tight mb-2">Saarvendra</h4>
+                    <p class="text-xs text-violet-400 font-bold mb-6 tracking-widest uppercase">1.2M Followers</p>
+                    <p class="text-sm text-gray-500 italic leading-relaxed">"Their brand alignment is flawless. They know exactly where my content fits best."</p>
+                </div>
+                <div class="reveal-card glass p-10 text-center border-b-4 border-violet-600 hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-24 h-24 bg-zinc-900 rounded-full mx-auto mb-6 border-4 border-violet-500/50 shadow-lg shadow-violet-500/20"></div>
+                    <h4 class="text-2xl font-bold tracking-tight mb-2">Creator Name</h4>
+                    <p class="text-xs text-violet-400 font-bold mb-6 tracking-widest uppercase">500K Followers</p>
+                    <p class="text-sm text-gray-500 italic leading-relaxed">"Professional management that actually cares about creator burnout and long-term growth."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="std-container">
+            <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="reveal-left order-2 md:order-1">
+                    <h2 class="text-5xl md:text-6xl font-black mb-8 italic tracking-tighter">Contact us</h2>
+                    <form class="space-y-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <input type="text" placeholder="Name" class="w-full p-5 bg-white/5 border border-white/10 rounded-2xl outline-none focus:border-violet-500 transition-colors text-sm">
+                            <input type="email" placeholder="Email" class="w-full p-5 bg-white/5 border border-white/10 rounded-2xl outline-none focus:border-violet-500 transition-colors text-sm">
+                        </div>
+                        <textarea placeholder="Tell us about your project" rows="5" class="w-full p-5 bg-white/5 border border-white/10 rounded-2xl outline-none focus:border-violet-500 transition-colors text-sm"></textarea>
+                        <button class="w-full bg-violet-600 py-5 rounded-2xl font-black uppercase tracking-[0.2em] shadow-xl shadow-violet-500/40 hover:bg-violet-500 transition-all hover:scale-[1.01]">Launch Campaign</button>
+                    </form>
+                </div>
+                <div class="reveal-right glass p-10 lg:p-14 relative overflow-hidden flex flex-col justify-center h-full order-1 md:order-2">
+                    <div class="absolute -top-20 -right-20 w-64 h-64 bg-violet-600/10 blur-[80px]"></div>
+                    <h3 class="text-3xl font-bold mb-8 tracking-tight z-10">Contact Info</h3>
+                    <div class="space-y-5 mb-12 text-base z-10">
+                        <p class="text-gray-400">Email: <span class="text-white font-bold ml-2">vikas.famelee@gmail.com</span></p>
+                        <p class="text-gray-400">WhatsApp: <span class="text-white font-bold ml-2">+91 8003277763</span></p>
+                    </div>
+                    <div class="flex flex-col gap-5 font-bold uppercase tracking-widest text-[11px] z-10">
+                        <a href="https://wa.me/918003277763" class="text-green-400 flex items-center gap-2 hover:translate-x-1 transition-transform">→ Start WhatsApp Chat</a>
+                        <a href="#" class="opacity-40 hover:opacity-100 transition-opacity">Follow Instagram</a>
+                        <a href="#" class="opacity-40 hover:opacity-100 transition-opacity">Connect on LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const canvas = document.getElementById('fireRain');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize); resize();
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() { 
+                this.x = Math.random() * canvas.width; 
+                this.y = Math.random() * -canvas.height; 
+                this.s = Math.random() * 2 + 1; 
+                this.o = Math.random() * 0.4; 
+            }
+            update() { 
+                this.y += this.s; 
+                if(this.y > canvas.height) this.reset(); 
+            }
+            draw() { 
+                ctx.fillStyle = `rgba(124, 58, 237, ${this.o})`; 
+                ctx.beginPath(); ctx.arc(this.x, this.y, 1.2, 0, Math.PI*2); ctx.fill(); 
+            }
+        }
+        for(let i=0; i<100; i++) particles.push(new Particle());
+        function animate() { ctx.clearRect(0,0,canvas.width,canvas.height); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(animate); }
+        animate();
+
+        ScrollReveal().reveal('.reveal-left', { distance: '60px', origin: 'left', duration: 1000, delay: 100 });
+        ScrollReveal().reveal('.reveal-top', { distance: '40px', origin: 'top', duration: 1000 });
+        ScrollReveal().reveal('.reveal-card', { distance: '30px', origin: 'bottom', duration: 800, interval: 100 });
+        ScrollReveal().reveal('.reveal-right', { distance: '60px', origin: 'right', duration: 1000, delay: 100 });
+    </script>
+</body>
+</html>
